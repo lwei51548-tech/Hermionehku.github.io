@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘位 — 内容策划 / 达人运营 / 影像导演</title>
+<meta name="description" content="刘位的个人网站：用可翻阅的胶片卷轴呈现内容策划、达人运营经历与影像作品。">
+<style>
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #17191c;
+  --muted: #6b7076;
+  --line: #e4e1da;
+  --accent: #d34e35;
+  --accent-soft: #fbeae4;
+  --blue: #2f5d7c;
+  --blue-soft: #e8eff3;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(246,245,241,.92); backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: baseline; gap: 10px; font-weight: 650; letter-spacing: -.02em; }
+.brand small { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: .14em; }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { font-size: 13px; color: var(--muted); transition: color .2s; }
+.nav a:hover, .nav a.active { color: var(--accent); }
+.nav-cta { border: 1px solid var(--ink); border-radius: 999px; padding: 7px 16px; color: var(--ink) !important; font-weight: 600; }
+.nav-cta:hover { background: var(--ink); color: #fff !important; }
+.hero { padding: 84px 0 56px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
+.eyebrow { font-size: 12px; letter-spacing: .18em; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+.hero h1 { font-size: clamp(42px, 6vw, 70px); line-height: 1.1; letter-spacing: -.045em; margin: 18px 0 22px; font-weight: 650; }
+.hero h1 .accent { color: var(--accent); }
+.lede { font-size: 17px; color: var(--muted); max-width: 580px; margin: 0 0 30px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font-size: 14px; font-weight: 600; border: 1px solid transparent; transition: transform .2s, background .2s, border-color .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #bf422d; }
+.btn-ghost { border-color: var(--line); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--ink); }
+.profile-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; position: relative; overflow: hidden; }
+.profile-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent); }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: #3f9b6d; display: inline-block; }
+.avatar { width: 66px; height: 66px; border-radius: 18px; margin: 22px 0 16px; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-size: 24px; font-weight: 650; letter-spacing: -.03em; }
+.profile-card h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.profile-card .sub { margin: 2px 0 20px; color: var(--muted); font-size: 13px; }
+.info-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.info-row span:first-child { color: var(--muted); }
+.info-row span:last-child { text-align: right; font-weight: 550; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+.metric { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; position: relative; }
+.metric::before { content: ""; position: absolute; left: 20px; top: 0; width: 34px; height: 3px; background: var(--accent); }
+.metric .num { font-size: 31px; font-weight: 650; letter-spacing: -.04em; line-height: 1.2; }
+.metric .label { font-size: 13px; margin-top: 6px; }
+.metric .note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+section { padding: 78px 0; }
+.section-head { margin-bottom: 30px; }
+.section-head h2 { font-size: 30px; letter-spacing: -.035em; margin: 10px 0 8px; font-weight: 650; }
+.section-head p { color: var(--muted); margin: 0; max-width: 640px; }
+.cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cap-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.cap-card .idx { font-size: 12px; color: var(--accent); font-weight: 650; letter-spacing: .1em; }
+.cap-card h3 { font-size: 16px; margin: 12px 0 8px; font-weight: 650; }
+.cap-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.75; }
+.archive-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 8px 15px; font-size: 13px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.filter:hover { border-color: var(--ink); color: var(--ink); }
+.filter.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filter span { opacity: .6; margin-left: 5px; font-size: 11px; }
+.reel-nav { display: flex; align-items: center; gap: 10px; }
+.reel-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.reel-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.counter { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 58px; text-align: center; }
+.film-shell { position: relative; background: #1b1d20; border-radius: 14px; padding: 18px 0 24px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.12); }
+.film-shell::before, .film-shell::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: repeating-linear-gradient(90deg,#f6f5f1 0 13px, transparent 13px 24px); z-index: 2; pointer-events: none; }
+.film-shell::before { top: 4px; }
+.film-shell::after { bottom: 4px; }
+.film-strip { position: relative; display: flex; gap: 18px; overflow-x: auto; padding: 16px 24px; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; outline: none; }
+.film-strip::-webkit-scrollbar { display: none; }
+.film-strip.dragging { cursor: grabbing; scroll-snap-type: none; }
+.film-strip:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.frame { flex: 0 0 258px; scroll-snap-align: center; background: transparent; border: 0; padding: 0; text-align: left; color: #fff; cursor: pointer; }
+.frame-window { height: 168px; border-radius: 5px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; color: #1b1d20; outline: 2px solid transparent; outline-offset: 2px; transition: transform .25s, outline-color .25s; }
+.frame-window::after { content: ""; position: absolute; width: 120px; height: 120px; border: 1px solid rgba(0,0,0,.12); border-radius: 50%; right: -34px; top: -30px; }
+.frame.active .frame-window { outline-color: var(--accent); transform: translateY(-2px); }
+.frame-top { display: flex; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+.frame-no { font-size: 10px; letter-spacing: .14em; font-weight: 700; opacity: .55; }
+.frame-kind { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; opacity: .7; }
+.frame-year { font-size: 40px; font-weight: 700; letter-spacing: -.06em; line-height: 1; position: relative; z-index: 1; }
+.frame-caption { padding: 11px 2px 2px; }
+.frame-caption .frame-type { font-size: 10px; color: #f19b86; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.frame-caption strong { display: block; font-size: 14px; line-height: 1.4; font-weight: 600; margin-top: 2px; }
+.frame-caption small { display: block; font-size: 11px; color: #9ea3a8; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tone-1 { background: #e9e3da; } .tone-2 { background: #dfe8e6; } .tone-3 { background: #e9e1e6; }
+.tone-4 { background: #e6e7df; } .tone-5 { background: #e2e6ec; } .tone-6 { background: #ece4da; }
+.progress { height: 2px; background: rgba(255,255,255,.16); margin: 10px 24px 0; border-radius: 2px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+.hint { font-size: 11px; color: #9ea3a8; margin: 9px 24px 0; }
+.detail-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-top: 18px; min-height: 230px; }
+.detail-card.fade { animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.detail-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.detail-type { font-size: 11px; letter-spacing: .14em; color: var(--accent); font-weight: 650; text-transform: uppercase; }
+.detail-date { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.detail-card h3 { font-size: 24px; margin: 10px 0 4px; letter-spacing: -.025em; }
+.detail-org { font-size: 13px; color: var(--muted); }
+.detail-card ul { margin: 16px 0 0; padding-left: 18px; color: #454a50; font-size: 14px; }
+.detail-card li { margin-bottom: 8px; }
+.detail-card p { margin: 16px 0 0; color: #454a50; font-size: 14px; }
+.detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.tag { font-size: 11px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.tag.blue { background: var(--blue-soft); color: var(--blue); }
+.detail-link { display: inline-flex; margin-top: 16px; font-size: 13px; color: var(--accent); font-weight: 600; border-bottom: 1px solid currentColor; }
+.edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.edu { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.edu .date { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.edu h3 { font-size: 16px; margin: 10px 0 4px; font-weight: 650; }
+.edu p { margin: 0; font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-size: 13px; }
+.contact-wrap { background: var(--ink); color: #fff; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.contact-wrap h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.18; letter-spacing: -.04em; margin: 14px 0 12px; font-weight: 650; }
+.contact-wrap p { color: #b9bdc2; margin: 0; font-size: 14px; }
+.contact-list { display: grid; gap: 2px; }
+.contact-item { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.14); font-size: 14px; }
+.contact-item span:first-child { color: #aeb3b8; }
+.contact-item span:last-child { text-align: right; }
+.copy-btn { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 0 0 0 8px; }
+.site-footer { padding: 30px 0 40px; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.to-top { position: fixed; right: 22px; bottom: 22px; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff; border: 0; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; font-size: 18px; z-index: 60; }
+.to-top.show { opacity: 1; pointer-events: auto; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .metrics, .cap-grid { grid-template-columns: repeat(2, 1fr); }
+  .edu-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; padding: 36px; }
+  .nav { gap: 16px; }
+}
+@media (max-width: 640px) {
+  .container { width: min(100% - 32px, 1120px); }
+  .nav a:not(.nav-cta) { display: none; }
+  .hero { padding-top: 52px; }
+  .hero h1 { font-size: 40px; }
+  .metrics, .cap-grid { grid-template-columns: 1fr; }
+  .frame { flex-basis: 210px; }
+  .frame-window { height: 142px; }
+  section { padding: 56px 0; }
+  .contact-wrap { padding: 28px; }
+  .detail-card { padding: 22px; }
+  .archive-tools { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">刘位 <small>LIU WEI</small></a>
+    <nav class="nav">
+      <a href="#about">概览</a>
+      <a href="#archive">胶片档案</a>
+      <a href="#education">教育</a>
+      <a class="nav-cta" href="#contact">联系我</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Content · Creator Ops · Direction</div>
+          <h1>把内容做成<br><span class="accent">可衡量的增长。</span></h1>
+          <p class="lede">同济大学广播电视编导，香港大学市场营销 2026Fall。走过晚会导演、艺人统筹与抖音电商达人运营，既能把故事讲好，也能把数据跑通。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#archive" data-filter="experience">翻阅经历 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="assets/resume.pdf" download>下载简历</a>
+            <a class="btn btn-ghost" href="assets/portfolio.pdf" target="_blank" rel="noopener">作品集 PDF</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="status"><i></i> 开放内容 / 达人运营方向沟通</div>
+          <div class="avatar">LW</div>
+          <h2>刘位</h2>
+          <div class="sub">内容策划 · 达人运营 · 影像导演</div>
+          <div class="info-row"><span>所在地</span><span>上海 · 闵行</span></div>
+          <div class="info-row"><span>教育背景</span><span>同济大学 / 香港大学</span></div>
+          <div class="info-row"><span>语言</span><span>雅思 7.5 · CET-6 518</span></div>
+          <div class="info-row"><span>小红书</span><span>这里是刘小猪</span></div>
+        </aside>
+      </div>
+    </div>
+    <div class="metrics" id="about">
+      <div class="metric"><div class="num">163.5<span style="font-size:18px">亿</span></div><div class="label">618 达人端发货 GMV</div><div class="note">项目结果 · 目标达成 101%</div></div>
+      <div class="metric"><div class="num">500+</div><div class="label">精选达人精细化运营</div><div class="note">抖音电商耐用消费专项</div></div>
+      <div class="metric"><div class="num">46<span style="font-size:18px">万</span></div><div class="label">激励预算协同操盘</div><div class="note">中小达人任务赛 · 5 个行业</div></div>
+      <div class="metric"><div class="num">+46%</div><div class="label">618 达人端发货同比</div><div class="note">短视频挂车发货同比 +54%</div></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">What I bring</div>
+        <h2>核心能力</h2>
+        <p>从内容生产到经营分析，我习惯把创意落到可执行的节点，再用数据验证它是否真的有效。</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-card"><div class="idx">01</div><h3>数据驱动运营</h3><p>搭建 A3 达人周度经营分析体系，输出 21 份多类目周报，完成四级赛道归因，把指标异动转成运营动作。</p></div>
+        <div class="cap-card"><div class="idx">02</div><h3>达人项目统筹</h3><p>协同操盘 46 万激励预算，运营 500+ 精选达人、吸引 1923 名创作者参与，跨作者、商家、联盟与供应商推进落地。</p></div>
+        <div class="cap-card"><div class="idx">03</div><h3>内容策划执行</h3><p>从赛制策划、选题脚本到彩排与直播执行，独立完成大型节目和商业直播中的关键环节。</p></div>
+        <div class="cap-card"><div class="idx">04</div><h3>沟通与审美</h3><p>雅思 7.5，可全英对接外籍团队；影像编导训练打底，对时尚与生活方式品牌保持敏感。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Film archive</div>
+        <h2>胶片档案</h2>
+        <p>经历与作品装进同一卷胶片。拖动、点击或用方向键翻阅，当前帧的详情会同步显示在下方。</p>
+      </div>
+      <div class="archive-tools">
+        <div class="filters">
+          <button class="filter active" type="button" data-filter="all">全部 <span>13</span></button>
+          <button class="filter" type="button" data-filter="experience">经历 <span>9</span></button>
+          <button class="filter" type="button" data-filter="work">作品 <span>4</span></button>
+        </div>
+        <div class="reel-nav">
+          <button class="reel-btn" id="prevFrame" type="button" aria-label="上一帧">←</button>
+          <span class="counter" id="counter">01 / 13</span>
+          <button class="reel-btn" id="nextFrame" type="button" aria-label="下一帧">→</button>
+        </div>
+      </div>
+      <div class="film-shell">
+        <div class="film-strip" id="filmStrip" tabindex="0" aria-label="胶片卷轴，可拖动或使用左右方向键翻阅"></div>
+        <div class="progress"><span id="reelProgress"></span></div>
+        <div class="hint">拖动胶片 · 点击卡片 · 或使用 ← → 翻阅</div>
+      </div>
+      <div class="detail-card" id="detailCard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Education & more</div>
+        <h2>教育与其他</h2>
+        <p>编导训练给出叙事的敏感度，市场营销训练补上经营的视角。</p>
+      </div>
+      <div class="edu-grid">
+        <div class="edu"><div class="date">2026.09 – 2027.06 · Offer</div><h3>香港大学</h3><p>Marketing 硕士</p></div>
+        <div class="edu"><div class="date">2022.09 – 2026</div><h3>同济大学</h3><p>广播电视编导 · 本科</p></div>
+        <div class="edu"><div class="date">2024.09 – 2025.01 · 交换</div><h3>世新大学</h3><p>广播电视电影学系 · 电视组</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">2025 米兰设计周中国高校学科师生作品展 全国决赛二等奖</span>
+        <span class="chip">雅思 7.5</span>
+        <span class="chip">CET-6 518</span>
+        <span class="chip">CET-4 531</span>
+        <span class="chip">Excel · Think-cell · PPT</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="container">
+      <div class="contact-wrap">
+        <div>
+          <div class="eyebrow" style="color:#f19b86">Get in touch</div>
+          <h2>一起做点<br>有意思的内容。</h2>
+          <p>如果你正在寻找懂内容、也能扛数据的内容运营 / 达人运营伙伴，欢迎联系。</p>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item"><span>邮箱</span><span>1569942082@qq.com <button class="copy-btn" id="copyEmail" type="button">复制</button></span></div>
+          <div class="contact-item"><span>手机</span><span><a href="tel:18916718935">18916718935</a></span></div>
+          <div class="contact-item"><span>小红书</span><span>这里是刘小猪</span></div>
+          <div class="contact-item"><span>所在地</span><span>上海 · 闵行</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:min(1120px, calc(100% - 48px))">
+    <span>© 2026 刘位. 保留所有权利.</span>
+    <span>内容策划 · 达人运营 · 影像导演</span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function () {
+  var archive = [
+    {
+      type: 'experience', date: '2026.02 – 2026.08', year: '2026', kind: 'Creator ops', tone: 1,
+      title: '达人运营 · 耐用消费', org: '字节跳动 · 抖音电商',
+      tags: ['达人经营', '数据分析', '项目管理'],
+      bullets: [
+        '协同操盘中小达人短视频规模化专项，管理分发 46 万激励预算，精细化运营 500+ 精选达人，吸引 1923 名创作者参与；推动活动周期佣金消耗环比 +20%、GMV 环比 +22%。',
+        '618 大促负责达人资源撮合与爆品分发，达人端发货同比 +46%、目标达成率 101%；统筹线下撮合会，完成 125 位达人与 129 家商家资源对接；跟播 AWE 展会，推动场次 GMV 目标完成 105%。',
+        '搭建 A3 达人周度经营分析体系，累计输出 21 份多类目经营周报，监控流量、转化、佣金与交易异动，完成四级赛道归因分析并输出运营策略。'
+      ]
+    },
+    {
+      type: 'experience', date: '2025.11 – 2026.01', year: '2025', kind: 'Live ops', tone: 2,
+      title: '直播运营 / 导演组统筹', org: '2025 TapTap 年度大赏颁奖礼',
+      bullets: [
+        '协助监控实时在线人数、互动热点与流量走势，为流程调整与内容侧重提供数据依据。',
+        '独立跟进 20 位舞者排练、彩排与现场调度，统筹服装、道具与流程进度，保障直播节奏。'
+      ]
+    },
+    {
+      type: 'experience', date: '2025.10 – 2025.11', year: '2025', kind: 'Direction', tone: 3,
+      title: '导演组 · 执行', org: '2025 BMW M 嘉年华直播',
+      bullets: ['作为前置团队成员参与直播流程预演与现场执行，协助环节衔接与流程把控。']
+    },
+    {
+      type: 'experience', date: '2025.08 – 2025.09', year: '2025', kind: 'Talent', tone: 4,
+      title: '演员统筹 / 执行', org: '《三角洲行动 2025 周年庆》直播',
+      tags: ['全英沟通', '大型活动'],
+      bullets: ['独立协调 13 位 Coser（含 9 位外籍人员）的选角、排练与现场调度，全程英语沟通；参与 50 余名群演的统筹与现场执行。']
+    },
+    {
+      type: 'experience', date: '2025.08', year: '2025', kind: 'Artist PD', tone: 5,
+      title: '艺人 PD', org: '《伊瑟·超链武竞 巅峰对决》国服公测特别节目',
+      bullets: ['独立负责明星选手曾卓君艺人团队的全流程协调与现场执行。']
+    },
+    {
+      type: 'experience', date: '2025.03 – 2025.08', year: '2025', kind: 'Content', tone: 6,
+      title: '编剧组 · 选手 PD', org: '上海成宏文化传媒 · 爱奇艺《新说唱 2025》',
+      bullets: [
+        '参与赛制策划与选手故事线梳理，撰写热点话题；协助选手才艺准备、彩排及采访，独立采访观众、选手与哈评人。',
+        '协助整理节目播出期间竞品热度、观众互动与话题传播数据，输出多期分析周报；基于数据提出的话题优化建议 80% 被采纳并应用于后续录制。'
+      ]
+    },
+    {
+      type: 'experience', date: '2024.12 – 2025.01', year: '2024', kind: 'Direction', tone: 1,
+      title: '实习导演', org: '湖南卫视大型活动中心 ·《2025 湖南戏曲春晚》',
+      bullets: ['从晚会主题策划、短片剧本撰写（12 版共 3000 字）到现场拍摄执行与后期审片，完整参与大型内容项目从 0 到 1。']
+    },
+    {
+      type: 'experience', date: '2023.07 – 2024.08', year: '2023', kind: 'Direction', tone: 2,
+      title: '实习导演', org: '上海电视台互联网节目中心 ·《潮童天下》',
+      bullets: ['每月联系约 100 位嘉宾，协调录制并制作手卡；深度参与多站《文化童年儿童故事大赛》的线上线下活动。']
+    },
+    {
+      type: 'experience', date: '2022.09 – 2024.01', year: '2022', kind: 'Campus', tone: 3,
+      title: '媒体中心成员 / 节目经纪人', org: '同济大学社团发展管理中心 · 迎新晚会 · 社团盛典',
+      bullets: ['负责公众号与视频号内容策划发布；承担社团对接、排练协调、现场催场与中控灯光助理工作。']
+    },
+    {
+      type: 'work', date: '2025 · 全国决赛二等奖', year: '2025', kind: 'Documentary', tone: 4,
+      title: '《豖之谈》', org: '记录短片 · 导演 / 主要策划',
+      body: '探究地方特产“金华两头乌”的文化与情感意义，获 2025 米兰设计周中国高校学科师生作品展全国决赛二等奖。',
+      tags: ['米兰设计周 全国二等奖'],
+      link: 'assets/portfolio.pdf'
+    },
+    {
+      type: 'work', date: '2025', year: '2025', kind: 'Variety · AI', tone: 5,
+      title: '《Citywalk: AI 拍照》', org: '综艺单集 · 导演 / 策划 / 后期',
+      body: '引入人工智能作为人机冲突的催化剂，以短剧 + 综艺 + 科技的混合形式完成单集制作。',
+      tags: ['短剧 + 综艺', 'AI 主题'],
+      link: 'assets/portfolio.pdf'
+    },
+    {
+      type: 'work', date: '2025', year: '2025', kind: 'Experimental', tone: 6,
+      title: '《颂钵疗愈：在回响中共振》', org: '记录短片 · 导演 / 主要策划',
+      body: '以“日落 → 颂钵 → AI 梦境 → 日没”的隐喻链，连接古老智慧与现代都市焦虑。',
+      tags: ['蒙版动画', 'AI 生成自然元素'],
+      link: 'assets/portfolio.pdf'
+    },
+    {
+      type: 'work', date: '2024 · 交换创作', year: '2024', kind: 'Photo novel', tone: 1,
+      title: '《幻影》', org: '摄影小说 · 导演',
+      body: '世新大学交换期间创作的摄影短片，讲述一个小女孩用 AI 与已故双胞胎妹妹对话的故事。',
+      tags: ['世新大学交换'],
+      link: 'assets/portfolio.pdf'
+    }
+  ];
+
+  var strip = document.getElementById('filmStrip');
+  var detail = document.getElementById('detailCard');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('reelProgress');
+  var visible = archive.slice();
+  var frameEls = [];
+  var activeIndex = 0;
+  var suppressClick = false;
+  var ticking = false;
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function frameHTML(item, i) {
+    return '<button class="frame tone-' + item.tone + '" type="button" data-index="' + i + '" aria-label="查看 ' + esc(item.title) + '">' +
+      '<div class="frame-window">' +
+        '<div class="frame-top"><span class="frame-no">FRAME ' + pad(i + 1) + '</span><span class="frame-kind">' + esc(item.kind) + '</span></div>' +
+        '<span class="frame-year">' + esc(item.year) + '</span>' +
+      '</div>' +
+      '<div class="frame-caption"><span class="frame-type">' + (item.type === 'work' ? '作品' : '经历') + '</span>' +
+      '<strong>' + esc(item.title) + '</strong><small>' + esc(item.date) + '</small></div>' +
+    '</button>';
+  }
+  function detailHTML(item) {
+    var body = item.bullets
+      ? '<ul>' + item.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
+      : '<p>' + esc(item.body) + '</p>';
+    var tags = item.tags && item.tags.length
+      ? '<div class="detail-tags">' + item.tags.map(function (t, i) { return '<span class="tag' + (i % 2 ? ' blue' : '') + '">' + esc(t) + '</span>'; }).join('') + '</div>'
+      : '';
+    var link = item.link ? '<a class="detail-link" href="' + esc(item.link) + '" target="_blank" rel="noopener">查看完整作品集 →</a>' : '';
+    return '<div class="detail-top"><span class="detail-type">' + (item.type === 'work' ? 'Selected work' : 'Experience') + '</span>' +
+      '<span class="detail-date">' + esc(item.date) + '</span></div>' +
+      '<h3>' + esc(item.title) + '</h3><div class="detail-org">' + esc(item.org) + '</div>' + body + tags + link;
+  }
+  function showDetail(item) {
+    detail.classList.remove('fade');
+    detail.innerHTML = detailHTML(item);
+    void detail.offsetWidth;
+    detail.classList.add('fade');
+  }
+  function setActive(i, scrollToFrame) {
+    if (i < 0 || i >= visible.length) return;
+    activeIndex = i;
+    frameEls.forEach(function (el, idx) { el.classList.toggle('active', idx === i); });
+    counter.textContent = pad(i + 1) + ' / ' + pad(visible.length);
+    progress.style.width = ((i + 1) / visible.length * 100) + '%';
+    showDetail(visible[i]);
+    if (scrollToFrame && frameEls[i]) {
+      var el = frameEls[i];
+      var target = el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2;
+      strip.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    }
+  }
+  function nearestIndex() {
+    var center = strip.scrollLeft + strip.clientWidth / 2;
+    var base = strip.getBoundingClientRect().left;
+    var best = 0;
+    var bestDist = Infinity;
+    frameEls.forEach(function (el, i) {
+      var c = el.getBoundingClientRect().left - base + strip.scrollLeft + el.offsetWidth / 2;
+      var d = Math.abs(c - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  }
+  function go(dir) {
+    setActive(Math.max(0, Math.min(visible.length - 1, activeIndex + dir)), true);
+  }
+  function applyFilter(filter) {
+    document.querySelectorAll('.filter').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+    });
+    visible = filter === 'all' ? archive.slice() : archive.filter(function (x) { return x.type === filter; });
+    strip.innerHTML = visible.map(frameHTML).join('');
+    frameEls = Array.prototype.slice.call(strip.querySelectorAll('.frame'));
+    strip.scrollLeft = 0;
+    setActive(0, false);
+  }
+
+  strip.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var i = nearestIndex();
+      if (i !== activeIndex) setActive(i, false);
+      ticking = false;
+    });
+  }, { passive: true });
+  strip.addEventListener('click', function (e) {
+    if (suppressClick) return;
+    var btn = e.target.closest('.frame');
+    if (btn) setActive(Number(btn.getAttribute('data-index')), true);
+  });
+  strip.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+
+  var dragging = false, startX = 0, startScroll = 0, moved = 0;
+  strip.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') return;
+    dragging = true; moved = 0; startX = e.clientX; startScroll = strip.scrollLeft;
+    strip.classList.add('dragging');
+    strip.setPointerCapture(e.pointerId);
+  });
+  strip.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX;
+    moved = Math.abs(dx);
+    strip.scrollLeft = startScroll - dx;
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    strip.classList.remove('dragging');
+    if (moved > 6) {
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 80);
+    }
+  }
+  strip.addEventListener('pointerup', endDrag);
+  strip.addEventListener('pointercancel', endDrag);
+
+  document.getElementById('prevFrame').addEventListener('click', function () { go(-1); });
+  document.getElementById('nextFrame').addEventListener('click', function () { go(1); });
+  document.querySelectorAll('[data-filter]').forEach(function (el) {
+    el.addEventListener('click', function () { applyFilter(el.getAttribute('data-filter')); });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          links.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var copy = document.getElementById('copyEmail');
+  copy.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('1569942082@qq.com').then(function () {
+        copy.textContent = '已复制';
+        setTimeout(function () { copy.textContent = '复制'; }, 1800);
+      });
+    } else {
+      copy.textContent = '请手动复制';
+    }
+  });
+
+  applyFilter('all');
+})();
+</script>
+</body>
+</html>
